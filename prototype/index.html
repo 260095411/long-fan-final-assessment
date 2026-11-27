@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Yes/No Contract</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="kicker">MA Internet Equalities · Critical Coding Practices · Stack 2</p>
+    <h1>The Yes/No Contract</h1>
+    <p class="lede">An age gate asks one question and returns one answer. Behind that answer, a face, a document
+      or a card leaves the browser. This page runs the three checks and shows what each one sends, keeps and
+      returns.</p>
+  </div>
+</header>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="#gate">1 · The gate</a>
+    <a href="#exchanges">2 · Three exchanges</a>
+    <a href="#notes">3 · Notes</a>
+    <a href="#unresolved">4 · Unresolved</a>
+    <a href="#sources">5 · Sources</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ 1. GATE ============ -->
+  <section id="gate" class="section">
+    <div class="section-head">
+      <span class="num">01</span>
+      <div>
+        <h2>The gate, and what it exchanges</h2>
+        <p class="section-sub">Choose a check, click through the gate, then reveal what happens behind it.</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label class="control-label">Age signal</label>
+        <div id="method-chips" class="chips"></div>
+      </div>
+      <div class="control-group">
+        <label class="control-label">Arrangement</label>
+        <div class="segmented" role="tablist">
+          <button class="seg is-active" data-view="default" role="tab">As deployed</button>
+          <button class="seg" data-view="reworked" role="tab">With a proof</button>
+        </div>
+      </div>
+      <div class="control-group control-actions">
+        <button id="run" class="btn btn-primary">Run the check</button>
+        <button id="wrong" class="btn btn-ghost" title="A 17-year-old, refused at the end of the check">Refuse an under-18</button>
+        <button id="reset" class="btn btn-ghost">Reset</button>
+      </div>
+    </div>
+
+    <div class="ref-strip">
+      <span class="ref-label">Documented reference</span>
+      <div class="ref-body">
+        <strong id="ref-product">Yoti Age Estimation</strong>
+        <span id="ref-detail">Selfie captured on the device; the business receives a threshold result.</span>
+        <a id="ref-link" class="src-link" href="https://support.yoti.com/article-detail?articleId=ka0Py00000087WHIAY" target="_blank" rel="noopener">documentation ↗</a>
+      </div>
+    </div>
+
+    <div class="reveal-bar">
+      <div class="reveal-copy">
+        Left: <strong>what the visitor sees</strong>. Right: <strong>what runs behind it</strong>, masked until revealed.
+      </div>
+      <button id="reveal" class="btn btn-ghost reveal-btn" aria-pressed="false">Reveal the backend</button>
+    </div>
+
+    <div id="stage" class="stage">
+      <aside class="panel gate-panel">
+        <div class="panel-head">
+          <span class="dot-row"><i></i><i></i><i></i></span>
+          <span class="panel-title" id="gate-host">reading-room.example / watch</span>
+        </div>
+        <div class="panel-body">
+          <div id="gate-screen" class="gate-screen"></div>
+          <div id="gate-content" class="gate-content is-locked">
+            <div class="content-stub"></div>
+            <div class="content-stub"></div>
+            <div class="content-stub short"></div>
+            <p class="locked-note">Content withheld until a decision is returned.</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="panel flow-panel">
+        <div class="panel-head">
+          <span class="panel-title">Behind the gate</span>
+          <span id="view-label" class="panel-meta">As deployed</span>
+        </div>
+        <div class="panel-body">
+          <div id="flow-gap" class="flow-gap"></div>
+          <div id="flow-chain" class="flow-chain"></div>
+          <div class="legend">
+            <span class="legend-item"><i class="sw sw-see"></i>what the visitor sees</span>
+            <span class="legend-item"><i class="sw sw-behind"></i>what runs behind</span>
+          </div>
+          <div id="flow-steps" class="flow-steps"></div>
+          <div class="meters">
+            <div class="meter"><span id="meter-fields">0</span><label>fields on the wire</label></div>
+            <div class="meter"><span id="meter-parties">0</span><label>parties involved</label></div>
+            <div class="meter"><span id="meter-records">0</span><label>records created</label></div>
+            <div class="meter"><span id="meter-denied">0</span><label>refused at the gate</label></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="stage-caption" id="stage-caption">Click the gate's button to step through the exchange, screen by screen.</p>
+  </section>
+
+  <!-- ============ 2. EXCHANGES ============ -->
+  <section id="exchanges" class="section">
+    <div class="section-head">
+      <span class="num">02</span>
+      <div>
+        <h2>Three checks, three exchanges</h2>
+      </div>
+    </div>
+
+    <div class="cases">
+      <p class="cases-label">Cases I met</p>
+      <div id="case-list" class="case-list"></div>
+    </div>
+
+    <div class="claim-box">
+      <p>A yes or no answer is the last step of a check, and the only step the visitor is shown. Everything
+        before it — frames, a document image, a card, a call to a bank — is recorded elsewhere. When the answer
+        is wrong, the person meets the same screen as a correct refusal.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table id="method-table" class="compare method-table">
+        <thead><tr id="method-head"></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="reading-note" id="method-reading"></p>
+  </section>
+
+  <!-- ============ 3. NOTES ============ -->
+  <section id="notes" class="section">
+    <div class="section-head">
+      <span class="num">03</span>
+      <div>
+        <h2>Notes</h2>
+      </div>
+    </div>
+
+    <div class="notes-body">
+      <p><strong>Why these three.</strong> Ofcom lists seven methods as capable of being highly effective at 18:
+        credit card checks, digital identity services, email-based age estimation, facial age estimation,
+        mobile-network checks, open banking and photo-ID matching. Three are used here. Face scanning in the
+        background, and “Face ID already knows your age”, are left out, because no public documentation shows
+        them returning an age.</p>
+
+      <p><strong>Where the hops come from.</strong> Each hop names the product it was copied from and quotes that
+        product's own text — Yoti's selfie check as it runs inside Instagram, Yoti's document check, Steam's
+        card check. What each source settles, and what it leaves open, is listed below.</p>
+
+      <p><strong>The second arrangement.</strong> “With a proof” replaces the capture at the gate with a reusable
+        claim held in a wallet or a bank app. The gate looks the same; what changes is who has to be trusted, and
+        how much is left behind.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. UNRESOLVED ============ -->
+  <section id="unresolved" class="section">
+    <div class="section-head">
+      <span class="num">04</span>
+      <div>
+        <h2>Still unresolved</h2>
+        <p class="section-sub">Questions the three services raise and do not answer.</p>
+      </div>
+    </div>
+    <div id="unresolved-list" class="qa-list"></div>
+  </section>
+
+  <!-- ============ 5. SOURCES ============ -->
+  <section id="sources" class="section">
+    <div class="section-head">
+      <span class="num">05</span>
+      <div>
+        <h2>Sources</h2>
+        <p class="section-sub">The services I quoted, and the published material.</p>
+      </div>
+    </div>
+    <div id="source-groups" class="source-groups"></div>
+
+    <footer class="site-footer">
+      <p>Long Fan · MA Internet Equalities · Critical Coding Practices · 2026</p>
+    </footer>
+  </section>
+
+</main>
+
+<script src="js/data/age-assurance-flow.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
