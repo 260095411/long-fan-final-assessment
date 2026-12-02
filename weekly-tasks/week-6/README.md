@@ -1,6 +1,6 @@
 # Week 6 — a news desk in four stages
 
-**Stack 2: Infrastructure, Tools and Code.** The workshop opened one API and kept adding one behaviour at a time: search, then sort, then relevance, then filters. This folder is one Flask app that keeps all four stages reachable, so each addition can be compared with the one before it.
+**Stack 2: Infrastructure, Tools and Code.** The workshop opened one API and presented one behaviour at a time: search, then sort, then relevance, then filters. This folder is one Flask app that keeps all four stages reachable, so each addition can be compared with the one before it.
 
 ## Files
 

@@ -7,7 +7,7 @@
 | File | What it does |
 |---|---|
 | `facilities.csv` | Seven addresses I picked, with coordinates and the OpenStreetMap type and id |
-| `01_fetch_facilities.py` | Overpass query for data-centre tags in one fixed bounding box; rewrites `facilities.csv` |
+| `01_fetch_facilities.py` | Overpass query for data-centre tags in one fixed bounding box; writes `facilities.csv` |
 | `02_fetch_panoramas.py` | Reads `facilities.csv`, asks for metadata then an image per address, writes `street-view/pano-NN.jpg` and `panorama-log.csv` |
 | `03_make_contact_sheet.py` | Puts every panorama on one sheet with its capture date, or "date not recorded" |
 | `04_fetch_route.py` | The other walk: three addresses on one street, metadata then image, writes `street-view-route/` and `route-log.csv` |
@@ -21,7 +21,7 @@
 ## How to run it
 
 ```sh
-python 01_fetch_facilities.py       # no key, rewrites facilities.csv
+python 01_fetch_facilities.py       # no key, writes facilities.csv
 python 02_fetch_panoramas.py        # asks for a Google key at run time
 python 03_make_contact_sheet.py     # builds contact-sheet.png
 python 04_fetch_route.py            # the street walk; independent of 01–03
@@ -33,7 +33,7 @@ python 04_fetch_route.py            # the street walk; independent of 01–03
 
 The route points are three positions on one street, looked at in the same session. Their dates are **2025-04, 2024-07 and 2019-03**. Walking the street feels continuous; the images are five years apart at the ends of it. The continuity is produced by the interface, not by the captures.
 
-The facility panoramas were requested in one afternoon, but their dates were not written down. `panorama-log.csv` now has 23 rows and 23 empty date columns. That is the same problem in the other direction: the sheet can show the buildings, and it cannot say when they were photographed. Re-running `02_fetch_panoramas.py` with a key rebuilds the log, which is the only reliable fix — the dates cannot be recovered from the files.
+The facility panoramas were requested in one afternoon, but their dates were not written down. `panorama-log.csv` now has 23 rows and 23 empty date columns. That is the same problem in the other direction: the sheet can show the buildings, and it cannot say when they were photographed. Running `02_fetch_panoramas.py` again with a key produces the log again, the only reliable way — the dates cannot be recovered from the files.
 
 ## What the buildings show
 

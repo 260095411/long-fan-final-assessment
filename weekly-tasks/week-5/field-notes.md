@@ -34,4 +34,4 @@ Two observations follow, and one does not:
 
 ## The comparison I would make next
 
-The two walks fail in opposite ways. The route has dates and no continuity of place; the facilities have place and no dates. A useful next step is to re-request the facility panoramas with the log switched on, then sort the sheet by date instead of by address. Only then can the two walks be read together: what is near what, and when each view was taken.
+The two walks fail in opposite ways. The route has dates and no continuity of place; the facilities have place and no dates. A useful next step is to request the facility panoramas again with the log switched on, then sort the sheet by date instead of by address. Only then can the two walks be read together: what is near what, and when each view was taken.

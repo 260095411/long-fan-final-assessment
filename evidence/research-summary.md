@@ -1,6 +1,6 @@
 # Short research summary
 
-*(The three-part update requested in the Week 9 tutorial: research summary, data-flow diagram, and the
+*(The three-part section requested in the Week 9 tutorial: research summary, data-flow diagram, and the
 one specific issue the prototype investigates.)*
 
 ## 1. What the research establishes
@@ -61,7 +61,7 @@ identically.
 This is a specific, evidenced claim rather than a general worry about age checks: it rests on the KGI
 assessment's availability finding, on Ofcom's accuracy and fairness criteria, and on the documented
 structure of the flow. The prototype does not argue that age assurance is good or bad, and it does not
-propose a fix.
+propose a solution.
 
 ## References
 

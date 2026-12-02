@@ -1,7 +1,7 @@
 # Testing notes
 
-Tested on 26 November 2026. Browser: Microsoft Edge (Chromium) 158, Windows. The same build is then
-verified on GitHub Pages after the source is pushed.
+Tested on 26 November 2026. Browser: Microsoft Edge (Chromium) 158, Windows. The published
+build is checked on GitHub Pages.
 
 ## Functional tests
 
@@ -38,18 +38,18 @@ verified on GitHub Pages after the source is pushed.
 - **Test 12** is a paper test, not a code test. It checks that no hop claims more than the product it
   names actually documents.
 
-## Failures found and fixed during the build
+## Issues recorded during the build
 
 1. **Dataset not loading from disk.** The first build read the dataset with `fetch`, which browsers
-   block on `file://`. Fixed by wrapping the data as a script; the dataset is still readable in
+   block on `file://`. The data is wrapped as a script; the dataset is still readable in
    `prototype/js/data/age-assurance-flow.js`.
 2. **Contradictory copy after a pass.** The “content withheld” note stayed visible after verification.
-   Fixed by hiding it when the gate returns a decision.
+   The note hides itself when the gate returns a decision.
 3. **One flow for three methods.** In the first version, switching the signal only changed the gate
-   copy; the hops underneath were identical. This was the tutorial's main criticism and is fixed by
-   giving each signal its own chain, its own fields and its own records.
+   copy; the hops underneath were identical. This was the tutorial's main criticism; each signal now
+   has its own chain, its own fields and its own records.
 4. **`int` comparison error when tallying the simulated CSV.** CSV values are strings; the comparison failed
-   until cast. Fixed and re-run (20 rows, 11 refusals, 7 of them adults).
+   until cast. Re-run after the cast (20 rows, 11 refusals, 7 of them adults).
 
 ## Not tested, and why
 

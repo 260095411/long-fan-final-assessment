@@ -44,7 +44,7 @@ final/
 │   ├── README.md
 │   ├── research-summary.md       ← research summary requested in tutorial
 │   ├── data-flow-diagram.md      ← the three chains (selfie / ID / card), in text form
-│   ├── testing-notes.md          ← 15 tests, 4 bugs found and fixed
+│   ├── testing-notes.md          ← 15 tests, 4 issues recorded
 │   ├── simulated-gate-attempts.csv
 │   └── screenshots/              ← six rendered states
 └── weekly-tasks/                 ← five tasks I produced in Weeks 3–7 (in the zip)
@@ -147,7 +147,7 @@ A state can be linked directly:
 
 ## 6. Known issues and troubleshooting
 
-| Issue | Cause | Fix |
+| Issue | Cause | What to do |
 |---|---|---|
 | Sections appear empty | Data script failed to load | Keep `js/data/age-assurance-flow.js` in place; check the console |
 | “Run the check” does nothing | JavaScript disabled, or opened in an editor preview | Enable JavaScript; use a real browser |
@@ -160,7 +160,7 @@ A state can be linked directly:
 
 The full statement on tools used while preparing this project is in the report PDF, section 05. The
 research question, the source selection, the choice of the two arrangements and the argument are my own,
-revised in my own words. The weekly tasks in `Term-1/Critical-Coding-Practices/` are my own coursework
+written in my own words. The weekly tasks in `Term-1/Critical-Coding-Practices/` are my own coursework
 from Weeks 3–7. The dataset is simulated, and no recorded capture of a real service is presented.
 Every factual claim in the prototype is traceable to a cited source or is labelled uncertain in the
 interface.

@@ -1,7 +1,7 @@
 # Weekly tasks — why these five
 
-These are five tasks I produced during the unit (Weeks 3–7), copied here unaltered apart from removing
-build junk (`__pycache__`, `.vscode`). Together they trace the path from *an interaction becoming a
+These are five tasks I produced during the unit (Weeks 3–7), copied here with build junk
+(`__pycache__`, `.vscode`) omitted. Together they trace the path from *an interaction becoming a
 record* to *a record becoming a rule* — which is the path the final prototype follows through an age gate.
 
 | Week | Folder | What I did | Why it matters to the final project |
