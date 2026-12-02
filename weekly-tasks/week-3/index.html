@@ -1,52 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My First Page | User Actions</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Week 3 — click log</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="record-clicks.js" defer></script>
 </head>
 <body>
-  <h1>Hello, I'm Ding</h1>
-  <p class="intro">Click Like, Share or Comment to record your interactions.</p>
-
-  <main class="panel">
-    <h2>Record an action</h2>
-    <div class="action-row">
-      <div class="action-item">
-        <button id="like-button" class="my-button" type="button">Like</button>
-        <p><strong id="like-count">0</strong> clicks</p>
+  <main>
+    <section class="stage" aria-label="My drawing">
+      <div class="frame" id="frame">
+        <img src="assets/my-week-2-drawing.png" alt="A drawing I made in p5.js: a face, two houses and two trees" id="drawing" />
+        <div class="hotspot" data-part="sun"     style="left:2%;top:2%;width:16%;height:18%"></div>
+        <div class="hotspot" data-part="face"    style="left:33%;top:20%;width:34%;height:30%"></div>
+        <div class="hotspot" data-part="house"   style="left:2%;top:50%;width:44%;height:45%"></div>
+        <div class="hotspot" data-part="tree"    style="left:55%;top:55%;width:34%;height:40%"></div>
       </div>
-      <div class="action-item">
-        <button id="share-button" class="my-button" type="button">Share</button>
-        <p><strong id="share-count">0</strong> clicks</p>
-      </div>
-      <div class="action-item">
-        <button id="comment-button" class="my-button" type="button">Comment</button>
-        <p><strong id="comment-count">0</strong> clicks</p>
-      </div>
-    </div>
-    <p id="total-count" class="total-count" aria-live="polite">Total interactions: 0</p>
+      <p class="hint">Every click is recorded as one of four parts — sun, left house, face, right tree — or as
+        <code>background</code> if it falls outside them.</p>
+    </section>
 
-    <h2>Recent interactions</h2>
-    <div class="table-wrapper">
-      <table>
-        <thead>
-          <tr><th>Action</th><th>Click count for this action</th><th>Time (UTC)</th></tr>
-        </thead>
-        <tbody id="interactions-body">
-          <tr><td colspan="3">No clicks yet.</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <section aria-label="Recorded clicks">
+      <div class="counts">
+        <p><span id="count-sun">0</span><small>sun</small></p>
+        <p><span id="count-face">0</span><small>face</small></p>
+        <p><span id="count-house">0</span><small>house</small></p>
+        <p><span id="count-tree">0</span><small>tree</small></p>
+        <p><span id="count-background">0</span><small>background</small></p>
+        <p class="total"><span id="count-total">0</span><small>rows</small></p>
+      </div>
 
-    <h2>Export your data</h2>
-    <p class="small-note">Both files contain the same interactions, one row/object per click.</p>
-    <div class="download-row">
-      <button id="download-json-button" class="download-button" type="button">Download JSON</button>
-      <button id="download-csv-button" class="download-button" type="button">Download CSV</button>
-    </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Last eight rows, newest first</caption>
+          <thead>
+            <tr><th scope="col">part</th><th scope="col">x</th><th scope="col">y</th><th scope="col">time (UTC)</th></tr>
+          </thead>
+          <tbody id="rows">
+            <tr><td colspan="4">No rows yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="buttons">
+        <button type="button" id="save-json">Save JSON</button>
+        <button type="button" id="save-csv">Save CSV</button>
+        <button type="button" id="clear">Clear this browser</button>
+      </div>
+      <p class="note">Rows stay in this browser until you clear them. The JSON and CSV you save are the
+        files the Python script reads.</p>
+    </section>
   </main>
+
+  <footer>
+    <p>Long Fan · 26009541 · IU000287</p>
+  </footer>
 </body>
 </html>

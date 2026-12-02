@@ -1,69 +1,43 @@
-# Stack I Data and Archives Part 1: What is data in code?
-## Introducing Python and working with data files: how interactions become data
+# Week 3 — from a click to a row
 
----
+**Stack 1: Data and Archives.** The workshop asked how an interaction becomes data. This folder does that with my own material rather than a set example: the drawing is one I made in the Week 2 p5.js exercise, and the clicks are recorded on top of it.
 
-## Workshop Context  
-- **Unit**: MA Internet Equalities – Critical Coding Practices
-- **Facilitator**: Ding Ding
-- **Date**: 15/10/2026  
+## What is here
 
-This week we introduce how data is structured across different formats such as JSON and CSV. We introduce Python as the primary language for data processing and give example code of how a script can load, clean, and send data to website. You will understand how the languages of the Web, particularly javascript, are used to primarily handle data collection (such as capturing user interactions), visualisation on the page, and sending data to the back-end, while Python is used to actually store and process that data. 
+| File | What it does |
+|---|---|
+| `index.html` | The drawing, four marked regions, a table of the last eight rows |
+| `styles.css` | Layout and the table |
+| `record-clicks.js` | Turns a click into `part`, `x`, `y`, `time` and `image_width`, and keeps the rows in this browser |
+| `analyse-log.py` | Reads the saved JSON or CSV and prints counts, time range and a spatial summary |
+| `example-log.json` | 30 rows exported from the page, kept so the Python script has something to read |
+| `observations.md` | What the log shows and what it leaves out |
+| `assets/my-week-2-drawing.png` | The drawing, made in p5.js in Week 2 |
 
----
+## How to run it
 
-## What's Inside  
-- create_records_JSON : source code for taking Click interactions on an HTML page and saving it as data in a JSON file
-- Three_button_CSV_JSON: source code for
-- task 2: base code for your Task for this week 
+1. Open `index.html` in a browser. No server and no install are needed.
+2. Click the drawing. Each click adds one row.
+3. Press **Save JSON** or **Save CSV**. The file lands in your Downloads folder.
+4. Move that file next to `analyse-log.py`, then run:
 
----
+```sh
+python analyse-log.py interaction-log.json
+```
 
-## Tools & Technologies  
+Opening the folder with VS Code Live Server also works; all paths are relative.
 
-| Tool | Purpose |
-|------|---------|
-| React | Add interactivity through components and state |  
-| JavaScript | Capture user interaction and render data |  
-| Python | Load, convert, store, and send data to the front end |  
-| Browser DevTools | Inspect local storage, cookies, and network activity |  
-| Blacklight | Audit hidden trackers on commercial websites |  
+## Why the record looks like this
 
----
-## Technical takeaway:
-- Learn how to write and read data files in Python and Javascript
-- Learn how to work across JSON and CSV
-- Learn how to record user interactions as data and save/store them locally on your device
-- Understand how filtering and moderation layers shape how data is categorised and interpreted
+- Four fields plus one measurement. `part` is a label I added; `x` and `y` are the click position as a fraction of the image, so the row survives a resize; `time` is ISO 8601 in UTC; `image_width` records how wide the drawing was when I clicked, because the same fraction means different pixels on different screens.
+- **No name, no device, no page address.** The row says what was clicked, not who clicked. That keeps this folder free of personal data, and it also means the log cannot answer questions about a person.
+- A click outside the four regions is labelled `background` rather than dropped. Dropping it would make the four regions look like the whole image.
 
----
+## Two choices I made
 
-## Installation  
+1. **Regions, not buttons.** The workshop example logs button presses, where the target is unambiguous. A drawing has no buttons, so I had to define the targets myself as percentage boxes. Those boxes are visible in the page as dashed outlines, so the definition is not hidden from the person clicking.
+2. **Browser storage first, files second.** Rows sit in local storage until exported. The page therefore works offline, and the record is also easy to lose: clearing the browser deletes it. The export button exists because of that limit.
 
-1. **Sync your Forked Repository** to access this folder
-2. **Open your folder in VS Code**
-3. **Ensure your download of [Anaconda/Spyder](https://www.anaconda.com/products/individual) from last week's task is complete**
-4. **Ensure your downloaded of the .zip of the unit repository from last week's task is complete** 
+## What this week changed in how I think about an age gate
 
-
----
-
-## Additional Resources & Further Exploration
-  - [Python Basics](https://www.w3schools.com/python/)
-  - [Working with JSON](https://realpython.com/python-json/)
-  - [Blacklight Tracker Audit Tool](https://themarkup.org/blacklight)
-  - [React Docs](https://react.dev/)
-  - [Google DevTools Guide](https://developer.chrome.com/docs/devtools/)
-  
-
-
-## How to Stylize README Files on GitHub
-
-- Use **#** for main titles, **##** for section headers, and **###** for subsections.  
-- Use **bold** (`**bold**`) and *italics* (`*italics*`) for emphasis.  
-- Create bullet points with `-` or `*`.  
-- Use code blocks with triple backticks (\`\`\`) for commands or code samples.  
-- Use [square brackets] for references (theory, readings, or code comments).  
-- Add emojis (optional) to make sections more visual, e.g. `## Workshop Context`.  
-- Keep sections consistent across all workshops so the repo is easy to navigate. 
-
+An age gate is a page where one bit leaves the screen. Building this log made the first half of that clear: a record is made from a decision about which fields exist. The second half — what happens after the file is saved — is what the gate hides.

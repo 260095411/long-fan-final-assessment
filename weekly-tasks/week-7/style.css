@@ -1,0 +1,154 @@
+:root {
+  --paper: #f4f2ec;
+  --ink: #191a1c;
+  --muted: #6d7078;
+  --rule: #d3cfc4;
+  --blue: #2a4d8f;
+  --warm: #b4542f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 2.5rem 1.25rem 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 Georgia, "Times New Roman", serif;
+}
+
+header, main, footer { max-width: 54rem; margin: 0 auto; }
+
+.kicker {
+  margin: 0;
+  font: 600 .72rem/1.2 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--warm);
+}
+
+h1 {
+  margin: .4rem 0 .8rem;
+  font-size: 2.2rem;
+  font-weight: 400;
+  letter-spacing: -.015em;
+}
+
+.lede { margin: 0 0 2rem; color: #3c3f46; max-width: 40rem; }
+
+code {
+  font: .82rem/1.4 "SFMono-Regular", Consolas, monospace;
+  background: #e7e3d8;
+  padding: .05rem .3rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-bottom: .7rem;
+}
+
+button {
+  font: inherit;
+  font-size: .9rem;
+  padding: .4rem .8rem;
+  border: 1px solid var(--rule);
+  background: #fff;
+  color: #3a3d44;
+  cursor: pointer;
+}
+
+button:hover { border-color: var(--blue); }
+
+.controls button[aria-pressed="true"],
+.controls button[aria-current="step"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.panel {
+  margin-top: 1.6rem;
+  padding: 1.6rem 1.4rem 1.8rem;
+  background: #fff;
+  border-top: 3px solid var(--blue);
+}
+
+.panel h2 {
+  margin: 0 0 .25rem;
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+
+.meta {
+  margin: 0 0 .9rem;
+  font: .76rem/1.4 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#step-text { margin: 0 0 1.4rem; max-width: 42rem; }
+
+figure { margin: 0; }
+figcaption {
+  font: 600 .78rem/1.4 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .7rem;
+}
+
+.step-list { margin: 0 0 .9rem; padding-left: 1.2rem; }
+
+meter {
+  width: 16rem;
+  height: .95rem;
+  margin-left: .5rem;
+  vertical-align: middle;
+}
+
+.note {
+  margin: .8rem 0 0;
+  font-size: .9rem;
+  font-style: italic;
+  color: #45484f;
+}
+
+.table-scroll { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font: .88rem/1.45 "Helvetica Neue", Arial, sans-serif;
+}
+
+caption {
+  text-align: left;
+  font-weight: 600;
+  font-size: .78rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: .6rem;
+}
+
+th, td {
+  text-align: left;
+  padding: .55rem .6rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+th { background: #f7f5ef; font-weight: 600; }
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+[hidden] { display: none; }

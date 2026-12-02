@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4 — age gate hops as a database</title>
+<style>
+:root{--paper:#f6f4ee;--ink:#1b1c1f;--muted:#6b6f78;--rule:#d6d2c6;--accent:#8f3b2a}
+*{box-sizing:border-box}
+body{margin:0;padding:2.5rem 1.25rem 4rem;background:var(--paper);color:var(--ink);font:16px/1.6 Georgia,'Times New Roman',serif}
+header,main,footer{max-width:62rem;margin:0 auto}
+.kicker{margin:0;font:600 .72rem/1.2 'Helvetica Neue',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{margin:.4rem 0 .8rem;font-size:2.1rem;font-weight:400;letter-spacing:-.015em}
+.lede{margin:0 0 2rem;max-width:44rem;color:#3a3d44}
+h2{margin:2.4rem 0 .6rem;font-size:1.1rem;font-weight:600}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;font:.86rem/1.45 'Helvetica Neue',Arial,sans-serif}
+caption{text-align:left;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-bottom:.5rem}
+th,td{text-align:left;padding:.5rem .55rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:#f2efe7;font-weight:600;white-space:nowrap}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.82rem;color:var(--muted)}
+code{font:.82rem/1.4 Consolas,monospace;background:#e9e5da;padding:.05rem .3rem}
+</style></head>
+<body>
+<main>
+<h2>Summary sheet — 6 arrangements</h2>
+<div class="table-scroll"><table>
+<caption>hops, distinct parties and parties that keep a record</caption>
+<thead><tr><th>method</th><th>view</th><th>hops</th><th>parties</th><th>keepers</th></tr></thead>
+<tbody><tr><td>card</td><td>deployed</td><td>5</td><td>4</td><td>3</td></tr><tr><td>card</td><td>reworked</td><td>4</td><td>3</td><td>2</td></tr><tr><td>document</td><td>deployed</td><td>4</td><td>3</td><td>2</td></tr><tr><td>document</td><td>reworked</td><td>4</td><td>3</td><td>2</td></tr><tr><td>selfie</td><td>deployed</td><td>4</td><td>3</td><td>2</td></tr><tr><td>selfie</td><td>reworked</td><td>4</td><td>3</td><td>2</td></tr></tbody></table></div>
+
+<h2>Hops sheet — 25 rows</h2>
+<div class="table-scroll"><table>
+<caption>one row per hand-off, with the document it came from</caption>
+<thead><tr><th>method</th><th>view</th><th>hop</th><th>from → to</th><th>sent</th><th>kept by</th><th>retention</th></tr></thead>
+<tbody><tr><td>selfie</td><td>deployed</td><td>1</td><td>visitor → service</td><td>request: IP address, user agent, URL</td><td>service</td><td>server logs, no stated period</td></tr><tr><td>selfie</td><td>deployed</td><td>2</td><td>service → estimation provider</td><td>a short sequence of selfie frames, plus the threshold</td><td>estimation provider</td><td>image deleted after the estimate</td></tr><tr><td>selfie</td><td>deployed</td><td>3</td><td>estimation provider → service</td><td>age estimate or threshold result</td><td>service</td><td>account record, no stated period</td></tr><tr><td>selfie</td><td>deployed</td><td>4</td><td>service → visitor</td><td>one screen</td><td>none</td><td>not applicable</td></tr><tr><td>selfie</td><td>reworked</td><td>1</td><td>visitor → service</td><td>request</td><td>service</td><td>server logs, no stated period</td></tr><tr><td>selfie</td><td>reworked</td><td>2</td><td>visitor → wallet app</td><td>a selfie, once, when the credential is issued</td><td>wallet app</td><td>held by the user, not the service</td></tr><tr><td>selfie</td><td>reworked</td><td>3</td><td>wallet app → service</td><td>a token: the result plus when and how it was checked</td><td>service</td><td>token validity window</td></tr><tr><td>selfie</td><td>reworked</td><td>4</td><td>service → visitor</td><td>entry or refusal</td><td>none</td><td>not applicable</td></tr><tr><td>document</td><td>deployed</td><td>1</td><td>visitor → service</td><td>request</td><td>service</td><td>server logs, no stated period</td></tr><tr><td>document</td><td>deployed</td><td>2</td><td>service → checking company</td><td>a photo of the document and a selfie</td><td>checking company</td><td>up to 30 days</td></tr><tr><td>document</td><td>deployed</td><td>3</td><td>checking company → service</td><td>pass or fail</td><td>service</td><td>account record, no stated period</td></tr><tr><td>document</td><td>deployed</td><td>4</td><td>service → visitor</td><td>one screen</td><td>none</td><td>not applicable</td></tr><tr><td>document</td><td>reworked</td><td>1</td><td>visitor → service</td><td>request</td><td>service</td><td>server logs, no stated period</td></tr><tr><td>document</td><td>reworked</td><td>2</td><td>visitor → wallet app</td><td>a document and a selfie, once, at issuance</td><td>wallet app</td><td>held by the user</td></tr><tr><td>document</td><td>reworked</td><td>3</td><td>wallet app → service</td><td>a credential: over 18, scope, expiry</td><td>service</td><td>the result only</td></tr><tr><td>document</td><td>reworked</td><td>4</td><td>service → visitor</td><td>entry or refusal</td><td>none</td><td>not applicable</td></tr><tr><td>card</td><td>deployed</td><td>1</td><td>visitor → service</td><td>card number, expiry, billing address</td><td>service</td><td>card on file, if the check passes</td></tr><tr><td>card</td><td>deployed</td><td>2</td><td>service → payment processor</td><td>card details and a one-pound authorisation</td><td>payment processor</td><td>authorisation record</td></tr><tr><td>card</td><td>deployed</td><td>3</td><td>payment processor → issuing bank</td><td>an authorisation request</td><td>issuing bank</td><td>bank record, no stated period</td></tr><tr><td>card</td><td>deployed</td><td>4</td><td>issuing bank → service</td><td>approval or refusal</td><td>service</td><td>card kept while the account is open</td></tr><tr><td>card</td><td>deployed</td><td>5</td><td>service → visitor</td><td>one screen</td><td>none</td><td>not applicable</td></tr><tr><td>card</td><td>reworked</td><td>1</td><td>visitor → service</td><td>request</td><td>service</td><td>server logs, no stated period</td></tr><tr><td>card</td><td>reworked</td><td>2</td><td>visitor → wallet app</td><td>a card, once, when the credential is issued</td><td>wallet app</td><td>held by the user</td></tr><tr><td>card</td><td>reworked</td><td>3</td><td>wallet app → service</td><td>a credential: over 18, scope, expiry</td><td>service</td><td>the result only</td></tr><tr><td>card</td><td>reworked</td><td>4</td><td>service → visitor</td><td>entry or refusal</td><td>none</td><td>not applicable</td></tr></tbody></table></div>
+
+<h2>What the queries found</h2>
+<p>The card chain has one more hop than the other two: the bank's code challenge. Deployed arrangements keep a record at
+10 of 13 hops; the reworked ones at 9 of 12 — the credential moves record-keeping, it does not remove it. Only two rows
+name a limit on retention; everything else says "no stated period", which is a fact about the documents rather than
+about the practice.</p>
+</main>
+<footer><p>Data: <code>age-gate-hops.xlsx</code> · code: <code>build_archive.py</code>, <code>queries.sql</code> · notes: <code>README.md</code></p></footer>
+</body></html>

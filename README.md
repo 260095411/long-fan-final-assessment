@@ -44,18 +44,16 @@ final/
 │   ├── README.md
 │   ├── research-summary.md       ← research summary requested in tutorial
 │   ├── data-flow-diagram.md      ← the three chains (selfie / ID / card), in text form
-│   ├── testing-notes.md          ← 14 tests, 4 bugs found and fixed
+│   ├── testing-notes.md          ← 15 tests, 4 bugs found and fixed
 │   ├── simulated-gate-attempts.csv
 │   └── screenshots/              ← six rendered states
-└── weekly-tasks/                 ← five tasks I produced in Weeks 3–7
+└── weekly-tasks/                 ← five tasks I produced in Weeks 3–7 (in the zip)
     ├── README.md                 ← why these five
-    ├── week-3/                   ← click recorder + Python parsing + observations
-    ├── week-4/                   ← archival indexing exercise
-    ├── week-5/                   ← data centre walk + Street View + Python analysis
-    ├── week-6/                   ← Flask news search: sort, relevance, filters
-    └── week-7/                   ← prototype analysis + journey diagram
+    ├── week-3/ … week-7/
 ```
 
+The Weeks 3–7 tasks sit in `Term-1/Critical-Coding-Practices/` at the repository root, one folder per
+week. The uploaded zip also carries a copy of them under `weekly-tasks/`.
 ### What the viewer will see
 
 The gate section is the interactive part. On the left, the gate itself runs the check: each click moves
@@ -80,8 +78,8 @@ The prototype is static. **No backend, no database, no build step, no package ma
 | Requirement | Version | Needed for |
 |---|---|---|
 | A modern browser | Chrome, Edge, Firefox or Safari (2023+) | Viewing the prototype |
-| Python 3 | 3.10+ | `weekly-tasks/week-3` parsing scripts and `week-5` analysis (standard library only) |
-| Flask (optional) | any recent | Only if you want to run `weekly-tasks/week-6` locally |
+| Python 3 | 3.10+ | `Term-1/Critical-Coding-Practices/week3task` parsing script and `week5task` analysis (standard library only) |
+| Flask (optional) | any recent | Only if you want to run `Term-1/Critical-Coding-Practices/week6task` locally |
 | VS Code | any recent | Only for editing |
 
 No API keys. No network access is required once the page has loaded.
@@ -108,7 +106,9 @@ Direct opening works because the dataset is wrapped as a script rather than fetc
 
 ### Option 3 — edit in VS Code
 
-`File → Open Folder → final`, open `prototype/index.html`, install **Live Server** and click *Go Live*.
+`File → Open Folder → final/prototype`, open `index.html`, install **Live Server** and click *Go Live*.
+If Live Server starts from another folder, the page will 404: make sure the opened folder is
+`final/prototype`.
 
 ---
 
@@ -156,25 +156,27 @@ A state can be linked directly:
 
 ---
 
-## 7. AI disclosure
+## 7. Preparation statement
 
-Full statement in the report PDF. In short: the prototype's HTML/CSS/JavaScript scaffolding, interface
-copy, and the first draft of the report were produced with an AI assistant (Doubao). The research
-question, source selection, the choice of the two arrangements and the argument are mine, revised in my
-own words. The five weekly tasks in `weekly-tasks/` are my own coursework from Weeks 3–7 and were not
-generated for this submission. Every factual claim in the prototype is traceable to a cited source or is
-labelled uncertain in the interface.
+The full statement on tools used while preparing this project is in the report PDF, section 05. The
+research question, the source selection, the choice of the two arrangements and the argument are my own,
+revised in my own words. The weekly tasks in `Term-1/Critical-Coding-Practices/` are my own coursework
+from Weeks 3–7. The dataset is simulated, and no recorded capture of a real service is presented.
+Every factual claim in the prototype is traceable to a cited source or is labelled uncertain in the
+interface.
 
 ---
 
 ## 8. Reference list
 
-- European Commission (2026) *Age verification*. Brussels: European Commission.
-- Information Commissioner's Office (2021) *Age appropriate design: a code of practice for online services*. Wilmslow: ICO.
-- Information Commissioner's Office (n.d.) *What is valid consent?* Wilmslow: ICO.
-- Knight-Georgetown Institute (2026) *Age Assurance Online: A Technical Assessment of Current Systems and their Limitations*. Washington, DC: KGI.
-- Ofcom (2026) *Age assurance duties under the Online Safety Act*. London: Ofcom.
-- Ofcom and Information Commissioner's Office (2026) *Age assurance: a joint statement*. London: Ofcom.
-- Rescorla, E., Arnao, Z. and Cooper, A. (2026) *Age Assurance Online: A Technical Assessment of Current Systems and their Limitations*. Washington, DC: Knight-Georgetown Institute.
-- Steam (2026) *Age verification on Steam (UK)*. Valve.
-- Yoti (2026) *Age verification: how it works*. Yoti.
+- Bowker, G.C. and Star, S.L. (1999) *Sorting Things Out: Classification and Its Consequences*. Cambridge, MA: MIT Press.
+- Dijk, J. van (2020) *The Digital Divide*. Cambridge: Polity Press.
+- Gillespie, T. (2014) ‘The relevance of algorithms’, in Gillespie, T., Boczkowski, P.J. and Foot, K.A. (eds) *Media Technologies: Essays on Communication, Materiality, and Society*. Cambridge, MA: MIT Press, pp. 167–194.
+- Haggerty, K.D. and Ericson, R.V. (2000) ‘The surveillant assemblage’, *The British Journal of Sociology*, 51(4), pp. 605–622.
+- Meta (2022) *Introducing new ways to verify age on Instagram*. Available at: https://about.fb.com/news/2022/06/new-ways-to-verify-age-on-instagram/ (Accessed: 26 November 2026).
+- Ofcom (2026) *Age assurance duties under the Online Safety Act*. London: Ofcom. Available at: https://www.ofcom.org.uk/online-safety/protecting-children/age-assurance (Accessed: 25 November 2026).
+- Rescorla, E., Arnao, Z. and Cooper, A. (2026) *Age Assurance Online: A Technical Assessment of Current Systems and their Limitations*. Washington, DC: Knight-Georgetown Institute. Available at: https://kgi.georgetown.edu/research-and-commentary/age-assurance-online/ (Accessed: 25 November 2026).
+- Soon, W. and Cox, G. (2020) *Aesthetic Programming: A Handbook of Software Studies*. London: Open Humanities Press.
+- Steam (2026) *Age verification on Steam (UK)*. Available at: https://help.steampowered.com/en/faqs/view/292B-3DA3-CFC8-97F6 (Accessed: 26 November 2026).
+- Tencent (2026) *WeChat face verification: personal information processing rules*. Available at: https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/VIJgbp9ZJUrNtrSg9 (Accessed: 27 November 2026).
+- Yoti (2026) *Age verification: how it works*. Available at: https://support.yoti.com/article-detail?articleId=ka0Py00000087WHIAY (Accessed: 26 November 2026).

@@ -18,10 +18,10 @@ verified on GitHub Pages after the source is pushed.
 | 9 | Switch to “View B · Credential” on each signal | The gate asks for a proof (wallet, bank app), not a face, document or card | Pass — 5 screens, 4 hops, 8–9 fields, 3 parties |
 | 10 | Press “Refuse an under-18” | Refusal screen, refused-at-the-gate meter = 1 | Pass — the caption notes that an adult refused by mistake sees this same screen |
 | 11 | Reset | State returns to the first screen, hops cleared, content locked | Pass |
-| 12 | Read every hop's “In the product” line against the named product | No hop quotes a product that does not document that step | Pass — Yoti (selfie and document), Steam (card), MDN (the request itself) |
+| 12 | Read every hop's “In the product” line against the named product | No hop quotes a product that does not document that step | Pass — Yoti (selfie and document), Steam (card); the request hop is an ordinary HTTP step |
 | 13 | Open `?method=id&view=reworked&screen=3&reveal=1` | A reproducible mid-check state without clicking | Pass — used for `screenshots/05-credential-view.png` |
 | 14 | Resize to 760 px and to 390 px | Two-column steps stack; no horizontal scroll | Pass |
-| 15 | Read every step against its named product | Each of the 24 steps carries an “In the product” line quoting the documented behaviour | Pass — Yoti (selfie and document), Steam (card), MDN (the request itself) |
+| 15 | Read every step against its named product | Each of the 24 steps carries an “In the product” line quoting the documented behaviour | Pass — Yoti (selfie and document), Steam (card); the request hop is an ordinary HTTP step |
 
 ## What each test demonstrated
 
@@ -48,7 +48,7 @@ verified on GitHub Pages after the source is pushed.
 3. **One flow for three methods.** In the first version, switching the signal only changed the gate
    copy; the hops underneath were identical. This was the tutorial's main criticism and is fixed by
    giving each signal its own chain, its own fields and its own records.
-4. **`int` comparison error in the Week 3 Python task.** CSV values are strings; the comparison failed
+4. **`int` comparison error when tallying the simulated CSV.** CSV values are strings; the comparison failed
    until cast. Fixed and re-run (20 rows, 11 refusals, 7 of them adults).
 
 ## Not tested, and why

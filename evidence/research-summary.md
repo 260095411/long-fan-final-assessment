@@ -8,7 +8,7 @@ one specific issue the prototype investigates.)*
 **Age assurance is now a regulatory requirement, not a product choice.** Under the UK Online Safety Act,
 services likely to be accessed by children must use age assurance that Ofcom considers *highly effective*.
 Ofcom's criteria are technical accuracy, robustness, reliability and fairness, with two principles to
-have regard to: accessibility and interoperability (Ofcom, 2026; Ofcom and ICO, 2026).
+have regard to: accessibility and interoperability (Ofcom, 2026).
 
 **No signal satisfies every criterion.** The Knight-Georgetown Institute's technical assessment
 (Rescorla, Arnao and Cooper, 2026) evaluates the common architectures — server-based evaluation,
@@ -65,7 +65,5 @@ propose a fix.
 
 ## References
 
-- Knight-Georgetown Institute (2026) *Age Assurance Online: A Technical Assessment of Current Systems and their Limitations*. Available at: https://kgi.georgetown.edu/research-and-commentary/age-assurance-online/ (Accessed: 25 November 2026).
-- Ofcom (2026) *Age assurance duties under the Online Safety Act*. Available at: https://www.ofcom.org.uk/online-safety/protecting-children/age-assurance (Accessed: 25 November 2026).
-- Ofcom and Information Commissioner's Office (2026) *Age assurance: a joint statement*. Available at: https://www.ofcom.org.uk/ (Accessed: 25 November 2026).
-- Information Commissioner's Office (2021) *Age appropriate design: a code of practice for online services*. Wilmslow: ICO.
+- Rescorla, E., Arnao, Z. and Cooper, A. (2026) *Age Assurance Online: A Technical Assessment of Current Systems and their Limitations*. Washington, DC: Knight-Georgetown Institute. Available at: https://kgi.georgetown.edu/research-and-commentary/age-assurance-online/ (Accessed: 25 November 2026).
+- Ofcom (2026) *Age assurance duties under the Online Safety Act*. London: Ofcom. Available at: https://www.ofcom.org.uk/online-safety/protecting-children/age-assurance (Accessed: 25 November 2026).

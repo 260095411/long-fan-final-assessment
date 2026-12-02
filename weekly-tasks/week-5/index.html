@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 5 — two data walks</title>
+<style>
+:root{--paper:#f4f2ec;--ink:#1a1b1e;--muted:#6c6f77;--rule:#d5d1c4;--accent:#2a4d8f}
+*{box-sizing:border-box}
+body{margin:0;padding:2.5rem 1.25rem 4rem;background:var(--paper);color:var(--ink);font:16px/1.6 Georgia,'Times New Roman',serif}
+header,main,footer{max-width:64rem;margin:0 auto}
+.kicker{margin:0;font:600 .72rem/1.2 'Helvetica Neue',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{margin:.4rem 0 .8rem;font-size:2.1rem;font-weight:400;letter-spacing:-.015em}
+.lede{margin:0 0 2rem;max-width:46rem;color:#3a3d44}
+h2{margin:2.6rem 0 .3rem;font-size:1.15rem;font-weight:600}
+.sub{margin:0 0 1rem;font-size:.85rem;color:var(--muted)}
+figure{margin:0 0 2.4rem}
+img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+figcaption{margin-top:.6rem;font:.78rem/1.5 'Helvetica Neue',Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.note{max-width:46rem;margin:.9rem 0 0;font-size:.95rem;font-style:italic;color:#43464d}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.82rem;color:var(--muted)}
+code{font:.82rem/1.4 Consolas,monospace;background:#e8e4d8;padding:.05rem .3rem}
+</style>
+</head>
+<body>
+<main>
+<h2>Walk one — one street, three dates</h2>
+<p class="sub">Peckham Road. The dates come back with the metadata: 2025-04, 2024-07, 2019-03.</p>
+<figure>
+  <img src="contact-sheets/route-points-1-to-3.png" alt="Three Street View images of one street, dated 2025-04, 2024-07 and 2019-03">
+  <figcaption>Points 1–3 · capture dates burned into the images</figcaption>
+</figure>
+<figure>
+  <img src="contact-sheets/route-points-4-to-6.png" alt="Three more Street View images from the same street walk">
+  <figcaption>Points 4–6 · the same street, further along</figcaption>
+</figure>
+<p class="note">Walking the street in the interface, the images join without a seam. In the record they are five years
+apart at the ends. The continuity is produced by the navigation, not by the captures.</p>
+
+<h2>Walk two — seven addresses, twenty-three panoramas</h2>
+<p class="sub">Docklands cluster, Slough, Brick Lane and one further west. Every tile is labelled
+“date not recorded”, because the dates were not kept.</p>
+<figure>
+  <img src="contact-sheet.png" alt="Contact sheet of twenty-three Street View panoramas around data-centre addresses">
+  <figcaption>23 panoramas · 6 columns · labels read “date not recorded”</figcaption>
+</figure>
+<p class="note">The files kept their order (<code>pano-01</code> … <code>pano-23</code>) and lost their capture dates.
+<code>panorama-log.csv</code> keeps the empty column deliberately: filling it in would be inventing the one field the
+sheet is meant to test.</p>
+
+<h2>What the buildings show</h2>
+<p class="note">Fenced yards, roller shutters, air-conditioning units, a car park, a blank wall. The exteriors establish
+adjacency and neighbours, not power, water or how much of the site is in use. Those figures live in planning and
+environmental documents, which a walk cannot replace.</p>
+</main>
+
+<footer>
+<p>Images © Google, requested through the Street View Static API · scripts: <code>01</code>–<code>04</code> ·
+log: <code>panorama-log.csv</code> · notes: <code>field-notes.md</code>, <code>README.md</code></p>
+</footer>
+</body>
+</html>

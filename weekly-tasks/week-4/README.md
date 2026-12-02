@@ -1,354 +1,56 @@
-# Workshop 4 | Structuring Meaning: From Data to Database
+# Week 4 — from a set of hops to a queryable table
 
-Today we’ll learn how structured data defines what can be known and what can’t.  
-We’ll explore how a dataset (from *Refugee Data Minder*) turns lived experiences into queryable tables.
+**Stack 1: Data and Archives.** The workshop loaded an archive workbook and turned it into SQL tables. I did the same operations on a dataset I had already documented myself: the 25 hops of the three age-gate chains I followed earlier this term.
 
-You’ll learn:
-- How to load structured data from Excel
-- How to simulate a database inside Python
-- How to query that data with SQL
-- How to critical reflect on what is gained and lost through structure
+## What is in the archive
 
-**In**
+`age-gate-hops.xlsx` has two sheets.
 
-```python
-!pip install pandas openpyxl
+**`hops` — 25 rows, one per hop**
+
+| Column | Meaning |
+|---|---|
+| `method` | `selfie`, `document` or `card` |
+| `view` | `deployed` or `reworked` |
+| `hop` | position in the chain, starting at 1 |
+| `from_party` / `to_party` | who sends to whom |
+| `sent` | what is named as leaving the sender |
+| `returned` | what comes back |
+| `kept_by` | who keeps a record after the hop |
+| `retention` | how long the record is said to be kept |
+| `source` | the document the row is based on |
+
+**`summary` — 6 rows, one per method and view**, with the number of hops, distinct parties and parties that keep a record.
+
+## What the code does
+
+```sh
+python build_archive.py
 ```
 
-**Out**
+`build_archive.py` does three things in order:
 
-```text
-Requirement already satisfied: pandas in /opt/homebrew/Caskroom/miniforge/base/lib/python3.12/site-packages (2.3.3)
-Requirement already satisfied: openpyxl in /opt/homebrew/Caskroom/miniforge/base/lib/python3.12/site-packages (3.1.5)
-ERROR: Could not find a version that satisfies the requirement sqlite3 (from versions: none)
-ERROR: No matching distribution found for sqlite3
-Installation output depends on your environment. pandas and openpyxl must be available before continuing.
-```
+1. builds the two sheets from a list of rows in the file and writes `age-gate-hops.xlsx`;
+2. loads both sheets into an in-memory SQLite database;
+3. runs five queries and prints their output.
 
-**In**
+Nothing is downloaded and no key is needed. The queries are also kept as plain SQL in `queries.sql` if you want to run them in another client.
 
-```python
-# Import our core libraries
-import pandas as pd
-import sqlite3
-import openpyxl
+## The five queries
 
-# Create an in-memory database (temporary)
-conn = sqlite3.connect(':memory:')
+1. **Hops per method.** The card chain has five hops, the other two have four. The extra hop is the bank's code challenge, which is the one step a visitor cannot skip and cannot see coming.
+2. **Who keeps a record.** In the deployed arrangements the service keeps a record at six hops; the estimation provider, the checking company, the payment processor and the issuing bank keep one each.
+3. **What leaves the visitor's device.** Card details on hop 1, a document and a selfie on hop 2, frames of a face on hop 2. The first hop of the selfie chain is just an ordinary page request, which is easy to forget because it looks like nothing.
+4. **Keepers per arrangement.** Deployed: 10 keeping hops out of 13. Reworked: 9 out of 12. The credential does not remove record-keeping; it moves it.
+5. **Retention that names a limit.** Only two rows state a bound — the checking company's 30 days and the token's validity window. Everything else says "no stated period", which is a fact about the documents, not about the practice.
 
-# Quick reminder: SQLite runs locally — no server, no saving.
-# In real systems, this would be something like PostgreSQL.
-```
+## What the structure makes easy, and what it hides
 
+- **Countable, not weighted.** A query can count hops and keepers. It cannot say whether keeping a card number for the life of an account is worse than keeping a face for 30 days. The table has no severity column, and adding one would mean inventing a scale.
+- **`kept_by = 'service'` flattens very different records.** Meta's pass/fail, Steam's stored card and a wallet's token all sit in the same cell. The query answers "who", not "what".
+- **The `source` column is load-bearing.** Remove it and the table becomes assertions. That is why it is a column and not a footnote.
+- **`reworked` is not a different dataset.** It is the same 12 hops rearranged. Counting both arrangements together would double-count the gate; the `view` column exists so they can be separated.
 
-## Step 1: Load the Dataset
+## What I changed after running the queries
 
-Our data comes from the *Refugee Data Minder* archive.  
-Each row represents a testimony or counter-narrative, and each column adds metadata:  
-category, country, rights, or process.
-
-We’ll load the **Database** sheet from the Excel file.
-
-**In**
-
-```python
-# Load the "Database" sheet from the Excel file
-db = pd.read_excel("dataset/03 Archival Indexing with Analytical Framing Approach (5.2.2).xlsx",
-                   sheet_name="Database")
-
-# Preview first 3 rows
-display(db.head(3))
-```
-
-**Out (excerpt)**
-
-```text
-                  Category  NO                 Question                                                                                                                                                                  ...
-Universal Refugee Category   1      What is asylum?\n\n If you are outside your country of origin and are afraid to return because you fear serious harm due to your race, religion, nationality, political opinion, or m...
-Universal Refugee Category   2 Who is an asylum seeker?                                                                                                                                                                  ...
-Universal Refugee Category   3        Who is a refugee?                                                                                                                                                                  ...
-None
-```
-
-## Step 2: Inspect the Columns
-
-Let’s look at what information this dataset contains.
-Each column represents a different *dimension of meaning* or metadata.
-
-**In**
-
-```python
-db.columns.tolist()
-```
-
-**Out(excerpt)**
-
-```text
-['Category', 'NO', 'Question', 'Answer', 'Procedure/Process', 'Rights/Specifications', 'UNHCR Narrative', 'UNHCR Narrative Tag', 'Counter Narrative-Testimony', 'Counter-Narrative Author', 'Counter-narrative Tag', ' In...
-```
-
-##  Step 3:Looping results
-
-A loop lets us process each result one at a time. Here we use the first three Excel records already loaded in Step 1. These are Python dictionaries, not SQL query results: the SQL tables will be created later.
-
-Convert the preview into a list of records, then use a for loop to print the question and author from each record.
-
-Try changing head(3) to head(5). How many times does the loop run?
-
-**In**
-
-```python
-results = db.head(3).to_dict(orient="records")
-
-for record in results:
-    print("Question:", record["Question"])
-    print("Author:", record["Counter-Narrative Author"])
-    print()
-```
-
-**Out**
-
-```text
-Question: What is asylum?
-
-
-Author: nan
-
-Question: Who is an asylum seeker?
-Author: Ceren Yuksel
-
-Question: Who is a refugee?
-Author: Ceren Yuksel
-```
-
-## Step 4: Select the Key Fields
-
-We’ll focus on a few fields that capture both structure and narrative:
-- Category
-- Question
-- Answer
-- Counter Narrative-Testimony
-- Counter-Narrative Author
-- Coverage (Location Country of Asylum)
-
-We’ll rename them slightly to make them easier to work with in code.
-
-**In**
-
-```python
-subset = db[[
-    "Category",
-    "Question",
-    "Answer",
-    "Counter Narrative-Testimony",
-    "Counter-Narrative Author",
-    "Coverage (Location Country of Asylum)"
-]].rename(columns={
-    "Counter Narrative-Testimony": "Counter_Narrative",
-    "Counter-Narrative Author": "Author",
-    "Coverage (Location Country of Asylum)": "Country_Asylum"
-})
-
-display(subset.head(3))
-```
-
-**Out (excerpt; long output shortened)**
-
-```text
-                  Category                 Question                                                                                                                                                                      ...
-Universal Refugee Category      What is asylum?\n\n If you are outside your country of origin and are afraid to return because you fear serious harm due to your race, religion, nationality, political opinion, or membe...
-Universal Refugee Category Who is an asylum seeker?                                                                                                                                                                      ...
-Universal Refugee Category        Who is a refugee?                                                                                                                                                                      ...
-None
-```
-
-## Step 5: Create Tables in Memory
-
-Now let’s treat this structured data as a database.
-We’ll create two tables — `questions` and `counter_narratives` — that mirror the structure in the dataset.
-
-**In**
-
-```python
-# SQL DEMO — Step 4: Create Tables in Memory
-# SELECT chooses the schema fields to display; WHERE keeps table entries.
-
-# Save as SQL tables inside our SQLite connection
-subset.to_sql("counter_narratives", conn, index=False, if_exists="replace")
-
-# We'll simulate a smaller "questions" table derived from unique Question/Category pairs
-questions = subset[["Category", "Question", "Answer"]].drop_duplicates().reset_index(drop=True)
-questions["Question_ID"] = questions.index + 1
-questions.to_sql("questions", conn, index=False, if_exists="replace")
-
-pd.read_sql("SELECT name FROM sqlite_master WHERE type='table';", conn)
-```
-
-**Out**
-
-```text
-              name
-counter_narratives
-         questions
-```
-
-Each table now represents a **relational structure**:
-- `questions`: holds the categories, questions, and answers.
-- `counter_narratives`: holds the testimonies, authors, and countries.
-
-They’re linked conceptually by the question text, just like how relational keys connect entities.
-
-## Step 6: Writing Your First Query
-
-A **query** is a structured question to a system.  
-Let’s ask:  
-> “Show me all counter-narratives in the *Legal* category.”
-
-**In **
-
-```python
-# SQL FOCUS — Step 6: Writing Your First Query
-# SELECT: choose Category, Question, Counter_Narrative and Author.
-# WHERE: keep rows whose Category is Durable Solutions.
-
-query1 = """
-SELECT Category, Question, Counter_Narrative, Author
-FROM counter_narratives
-WHERE Category = 'Durable Solutions';
-"""
-pd.read_sql(query1, conn)
-```
-
-**Out (excerpt; long output shortened)**
-
-```text
-         Category                      Question                                                                                                                                                                          ...
-Durable Solutions        What is  resettlement? UNHCR's Data Problem\n\nUNHCR does not have an integrated system to know what data to use, how to source, how to assemble and assess the validity of the data it collects...
-Durable Solutions Can I apply for resettlement?                                                                                                                                                                          ...
-Durable Solutions         What is repatriation?                                                                                                                                                                          ...
-Durable Solutions                          None                                                                                                                                                                          ...
-Durable Solutions    What is local Integration?                                                                                                                                                                          ...
-```
-
-## Mini-Exercise
-
-Every query encodes assumptions:
-- What counts as “data”
-- What categories are available
-- Who has permission to ask and interpret
-
-Try modifying your query to filter by **Country_Asylum** or **Category** and see what changes.
-
-**In**
-
-```python
-# Write here
-```
-
-**Out**
-
-```text
-# Write here
-```
-
-## Step 7: Counting as Abstraction
-
-Let’s see how many counter-narratives exist per category.
-Counting is a form of *abstraction*: it reveals patterns but hides detail.
-
-**In**
-
-```python
-# SQL FOCUS — Step 6: Counting as Abstraction
-# SELECT: choose the category and calculated count.
-# COUNT(*): count rows in each group, including rows with no narrative text.
-# GROUP BY: form one group for each Category value.
-# ORDER BY ... DESC: show larger counts first.
-
-query3 = """
-SELECT Category, COUNT(*) AS total_narratives
-FROM counter_narratives
-GROUP BY Category
-ORDER BY total_narratives DESC;
-"""
-pd.read_sql(query3, conn)
-```
-
-**Out**
-
-```text
-                           Category  total_narratives
-Conditions in the Country of Asylum                 9
-         Universal Refugee Category                 8
-                    Decision Making                 6
-                               None                 6
-                  Durable Solutions                 5
-                    UNHCR's Mandate                 2
-```
-
-## Step 8: Joining Tables
-
-Now we’ll connect our two tables.  
-In SQL, a `JOIN` merges data from related tables through a shared key or field.
-
-Here we’ll connect questions with their corresponding counter-narratives.
-
-**In**
-
-```python
-# SQL FOCUS — Step 8: Joining Tables
-# SELECT: choose output fields from q (questions) and c (counter_narratives).
-# JOIN ... ON: match the two tables using their Question text.
-# LIMIT 5: return at most five joined rows. Without ORDER BY, their order is not guaranteed.
-
-query4 = """
-SELECT q.Category, q.Question, q.Answer, c.Counter_Narrative, c.Author, c.Country_Asylum
-FROM questions q
-JOIN counter_narratives c
-ON q.Question = c.Question
-LIMIT 5;
-"""
-pd.read_sql(query4, conn)
-```
-
-**Out(excerpt; long output shortened)**
-
-```text
-                  Category                                                    Question                                                                                                                                   ...
-Universal Refugee Category                                         What is asylum?\n\n                                                                                                                                   ...
-Universal Refugee Category                                    Who is an asylum seeker?                                                                                                                                   ...
-Universal Refugee Category                                           Who is a refugee?                                                                                                                                   ...
-Universal Refugee Category What is the difference between a refugee and asylum seeker?                                                                                                                                   ...
-Universal Refugee Category   What is the difference between "refugees" and "migrants"? Migrants leave voluntarily, seeking a better quality of life. They can return to their country of origin without risks and have th...
-```
-
-### Reflection: What Queries Hide
-
-When we query by predefined categories:
-- Whose stories appear?
-- Whose disappear?
-- What does structure make visible, and what does it erase?
-
-The Refugee Data Minder interface uses similar queries behind its filters.
-The code you’ve written today is the invisible logic behind what users see.
-
-**In**
-
-```python
-# Convert one record to a JSON-style format (as the interface might show it)
-example = pd.read_sql(query4, conn).to_dict(orient="records")[0]
-example
-```
-
-**Out(excerpt; long output shortened)**
-
-```text
-{'Category': 'Universal Refugee Category', 'Question': 'What is asylum?\n\n', 'Answer': "If you are outside your country of origin and are afraid to return because you fear serious harm due to your race, religion, nat...
-```
-
-## Step 9: From Query to Interface
-
-When you interact with an archive like Refugee Data Minder:
-- Dropdown filters are visual *queries*.
-- The backend database determines what can be retrieved.
-- The interface defines what becomes visible.
+My first version of the `summary` sheet counted rows, not parties. Query 2 showed that "who keeps a record" is the interesting question, so I added `keepers` and made the second sheet count distinct parties instead of rows.

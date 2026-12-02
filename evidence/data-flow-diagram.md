@@ -35,7 +35,7 @@ Visitor ──1. requests the page───────────────�
 
 | Hop | Fields that travel | What the visitor sees | Evidence |
 |---|---|---|---|
-| 1 | IP address, user agent, URL, account session | nothing yet | ordinary HTTP request (MDN) |
+| 1 | IP address, user agent, URL, account session | nothing yet | ordinary HTTP request |
 | 2 | gate configuration, method list, notice | the gate | the interface |
 | 3 | image frames, site identifier, timestamp, sometimes email or phone | camera window, “hold still” | provider documentation |
 | 4 | estimate, decision, retention period, audit metadata | “verifying” | provider retention statements |

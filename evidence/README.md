@@ -10,7 +10,7 @@ of a real person's data.
 | `data-flow-diagram.md` | The three chains in text form — selfie, photo ID and card — with fields, records and uncertainty per hop | Section 1 of the prototype; the claim that the three methods are not interchangeable |
 | `testing-notes.md` | What was tested, how, and what each test showed | The testing and limitations section |
 | `screenshots/` | Six rendered states: the interface alone, each of the three chains revealed, the credential view, and a false refusal | Visual record of the interface at each state |
-| `simulated-gate-attempts.csv` | The dataset used by the Week 3 Python task (copied here for traceability) | The refusal-rate argument |
+| `simulated-gate-attempts.csv` | Simulated gate attempts: 20 rows with decision, estimated age and true age; a shape illustration, not a measured error rate | The shape of the refusal problem: a mistaken refusal and a correct refusal render identically |
 
 ## Screenshots
 

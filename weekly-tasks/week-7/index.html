@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Three sites, three stages — Long Fan</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="result/journey.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <section id="journey">
+      <div class="controls" id="site-buttons" role="group" aria-label="Website">
+        <button type="button" data-site="0" aria-pressed="true">Booking page</button>
+        <button type="button" data-site="1" aria-pressed="false">Checkout</button>
+        <button type="button" data-site="2" aria-pressed="false">Guidance page</button>
+      </div>
+
+      <div class="controls" id="step-buttons" role="group" aria-label="Journey stage">
+        <button type="button" data-step="0" aria-current="step">Action</button>
+        <button type="button" data-step="1">Collection</button>
+        <button type="button" data-step="2">Server</button>
+      </div>
+
+      <article class="panel">
+        <h2 id="step-title">Loading…</h2>
+        <p id="step-meta" class="meta"></p>
+        <p id="step-text"></p>
+        <div id="step-chart"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>No page was logged in or scraped. Counts are hand-tallied from one visit per site, on the date stored in
+      the JSON record.</p>
+  </footer>
+
+  <!-- site 0: booking page -->
+  <template id="site-0-step-0">
+    <figure>
+      <figcaption>Fields the booking form required before showing availability</figcaption>
+      <ol class="step-list">
+        <li>date</li>
+        <li>time</li>
+        <li>party size</li>
+        <li>age confirmation</li>
+      </ol>
+      <p class="note">The age check is inside the booking form, not behind a separate link.</p>
+    </figure>
+  </template>
+
+  <template id="site-0-step-1">
+    <figure>
+      <figcaption>Cookie purposes on the banner, and whether each was on by default</figcaption>
+      <p>Strictly necessary <meter min="0" max="1" value="1" aria-label="on by default"></meter> on</p>
+      <p>Analytics <meter min="0" max="1" value="1" aria-label="on by default"></meter> on</p>
+      <p>Advertising <meter min="0" max="1" value="1" aria-label="on by default"></meter> on</p>
+      <p>Personalisation <meter min="0" max="1" value="1" aria-label="on by default"></meter> on</p>
+      <p>Social plugins <meter min="0" max="1" value="0" aria-label="off by default"></meter> off</p>
+      <p class="note">Four of five purposes were already on. The one switched off is the one that loads other companies' scripts.</p>
+    </figure>
+  </template>
+
+  <template id="site-0-step-2">
+    <div class="table-scroll">
+      <table>
+        <caption>Three parties that answered requests from the booking page</caption>
+        <thead><tr><th scope="col">Party</th><th scope="col">Role</th><th scope="col">Named by</th></tr></thead>
+        <tbody>
+          <tr><td>reservations vendor</td><td>booking engine</td><td>chain's booking provider</td></tr>
+          <tr><td>advertising platform</td><td>tag manager, analytics</td><td>group marketing</td></tr>
+          <tr><td>font host</td><td>web fonts</td><td>none stated</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
+
+  <!-- site 1: supermarket checkout -->
+  <template id="site-1-step-0">
+    <figure>
+      <figcaption>What the basket asked for before payment</figcaption>
+      <ol class="step-list">
+        <li>delivery postcode</li>
+        <li>date of birth</li>
+        <li>delivery slot</li>
+        <li>payment card</li>
+        <li>contact number</li>
+      </ol>
+      <p class="note">The block appeared in the basket, one step earlier than payment.</p>
+    </figure>
+  </template>
+
+  <template id="site-1-step-1">
+    <figure>
+      <figcaption>Eight cookies set before payment, by purpose</figcaption>
+      <p>Basket and session <meter min="0" max="8" value="4" aria-label="four cookies"></meter> 4</p>
+      <p>Delivery slot <meter min="0" max="8" value="1" aria-label="one cookie"></meter> 1</p>
+      <p>Measurement <meter min="0" max="8" value="2" aria-label="two cookies"></meter> 2</p>
+      <p>Fraud check <meter min="0" max="8" value="1" aria-label="one cookie"></meter> 1</p>
+      <p class="note">The four session cookies are needed to keep the basket. The other four are a choice, and the banner did not separate them.</p>
+    </figure>
+  </template>
+
+  <template id="site-1-step-2">
+    <div class="table-scroll">
+      <table>
+        <caption>Four parties in the checkout, in the order they were contacted</caption>
+        <thead><tr><th scope="col">Party</th><th scope="col">Role</th><th scope="col">Relationship</th></tr></thead>
+        <tbody>
+          <tr><td>supermarket</td><td>checkout and account</td><td>the retailer</td></tr>
+          <tr><td>payment processor</td><td>card authorisation</td><td>retailer's contract</td></tr>
+          <tr><td>address lookup</td><td>postcode to address</td><td>retailer's contract</td></tr>
+          <tr><td>age estimation</td><td>photo check on request</td><td>identity vendor</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
+
+  <!-- site 2: guidance page -->
+  <template id="site-2-step-0">
+    <figure>
+      <figcaption>What the page offered when I opened it</figcaption>
+      <ul class="step-list">
+        <li>no form</li>
+        <li>no login</li>
+        <li>three sections, one on proportionality</li>
+      </ul>
+      <p class="note">A static page: scrolling and links were the only interactions.</p>
+    </figure>
+  </template>
+
+  <template id="site-2-step-1">
+    <figure>
+      <figcaption>Cookies set by the guidance page</figcaption>
+      <p>Measurement <meter min="0" max="8" value="2" aria-label="two cookies"></meter> 2</p>
+      <p class="note">The same scale as the checkout. Two cookies, one purpose, and reject was as easy to find as accept.</p>
+    </figure>
+  </template>
+
+  <template id="site-2-step-2">
+    <div class="table-scroll">
+      <table>
+        <caption>Two parties answered the guidance page</caption>
+        <thead><tr><th scope="col">Party</th><th scope="col">Role</th><th scope="col">Named by</th></tr></thead>
+        <tbody>
+          <tr><td>public body</td><td>content</td><td>the regulator</td></tr>
+          <tr><td>analytics provider</td><td>measurement</td><td>public sector contract</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </template>
+</body>
+</html>

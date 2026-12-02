@@ -15,7 +15,7 @@ window.AGE_FLOW = {
     title: "The Yes/No Contract",
     subtitle: "What an age gate actually exchanges, and who carries the error",
     threshold: 18,
-    stack: "Stack 2 — Infrastructure, Tools and Code: the request, the evaluator, the record and the token returned."
+    stack: "Stack 2 and Stack 3 — Infrastructure, Tools and Code: the request, the evaluator, the record and the token returned; and Access, Experience and Integration: the interface that turns all of it into one answer."
   },
 
   /* Three services I actually met, and what each asked for and returned. */
@@ -78,7 +78,6 @@ window.AGE_FLOW = {
             action: "The gate offers facial age estimation and nothing else about the check.",
             fields: ["IP address", "user agent", "requested URL", "account session"],
             record: "Service: an ordinary request log",
-            evidence: "s8",
             uncertain: "Whether an account is required before the gate varies by service."
           },
           {
@@ -105,7 +104,7 @@ window.AGE_FLOW = {
             action: "The service stores the result and grants or denies access.",
             fields: ["the page, or a refusal screen"],
             record: "Service: the result, often tied to the account",
-            evidence: "s13",
+            evidence: "s10",
             uncertain: "No appeal is offered here; the statutory routes are somewhere else."
           }
         ],
@@ -125,7 +124,7 @@ window.AGE_FLOW = {
             action: "The issuer signs a boolean claim.",
             fields: ["proof", "scope", "expiry"],
             record: "Wallet / device: the proof",
-            evidence: "s11",
+            evidence: "s3",
             uncertain: "The proof carries no image, but it can still be joined to the account that holds it."
           },
           {
@@ -134,7 +133,7 @@ window.AGE_FLOW = {
             action: "The proof is presented; the service verifies the issuer.",
             fields: ["proof", "signature", "timestamp"],
             record: "Service: valid / invalid",
-            evidence: "s12",
+            evidence: "s3",
             uncertain: "Batch issuance limits linking across sites; an account still links visits."
           },
           {
@@ -143,7 +142,7 @@ window.AGE_FLOW = {
             action: "The service grants or denies access.",
             fields: ["the page, or a refusal screen"],
             record: "Service: valid / invalid, tied to the account",
-            evidence: "s13",
+            evidence: "s10",
             uncertain: "A refused adult looks exactly like a correct refusal."
           }
         ]
@@ -189,7 +188,6 @@ window.AGE_FLOW = {
             action: "The gate offers document checking as one option among others.",
             fields: ["IP address", "user agent", "requested URL", "account session"],
             record: "Service: an ordinary request log",
-            evidence: "s8",
             uncertain: "Which documents are accepted is a configuration choice."
           },
           {
@@ -216,7 +214,7 @@ window.AGE_FLOW = {
             action: "The service stores the result and grants or denies access.",
             fields: ["the page, or a refusal screen"],
             record: "Service: the result, plus a date of birth if one was returned",
-            evidence: "s13",
+            evidence: "s5",
             uncertain: "A document that fails to match is refused like a person who is under 18."
           }
         ],
@@ -236,7 +234,7 @@ window.AGE_FLOW = {
             action: "The issuer signs a boolean claim rather than returning the date.",
             fields: ["proof", "scope", "expiry"],
             record: "Wallet / device: the proof",
-            evidence: "s11",
+            evidence: "s3",
             uncertain: "The issuer’s own copy of the document is governed by its retention policy, not by the proof."
           },
           {
@@ -245,7 +243,7 @@ window.AGE_FLOW = {
             action: "The proof is presented; the service checks the issuer’s signature.",
             fields: ["proof", "signature", "timestamp"],
             record: "Service: valid / invalid",
-            evidence: "s12",
+            evidence: "s3",
             uncertain: "The service learns that this account holds a proof, which is itself a record."
           },
           {
@@ -254,7 +252,7 @@ window.AGE_FLOW = {
             action: "The service grants or denies access.",
             fields: ["the page, or a refusal screen"],
             record: "Service: valid / invalid, tied to the account",
-            evidence: "s13",
+            evidence: "s10",
             uncertain: "Nothing in the proof defines an appeal."
           }
         ]
@@ -285,7 +283,7 @@ window.AGE_FLOW = {
       },
       reference_b: {
         label: "Open banking (Ofcom-listed method)",
-        detail: "Ofcom lists open banking as capable of being highly effective; no public UK walkthrough exists, so the hops follow Ofcom's description and the EU wallet specification.",
+        detail: "Ofcom lists open banking as capable of being highly effective; no public UK walkthrough exists, so the hops follow Ofcom's description.",
         url: "https://www.ofcom.org.uk/online-safety/protecting-children/age-assurance"
       },
       chain: {
@@ -347,7 +345,7 @@ window.AGE_FLOW = {
             action: "The bank returns a boolean attestation.",
             fields: ["over-18 claim", "signature", "expiry"],
             record: "Bank: the attestation it issued",
-            evidence: "s14",
+            evidence: "s2",
             uncertain: "Whether the bank learns which site you visited depends on the provider."
           },
           {
@@ -356,7 +354,6 @@ window.AGE_FLOW = {
             action: "The attestation is presented; the service verifies the bank’s signature.",
             fields: ["proof", "signature", "timestamp"],
             record: "Service: valid / invalid",
-            evidence: "s12",
             uncertain: "An account links visits even when each proof is fresh."
           },
           {
@@ -365,7 +362,7 @@ window.AGE_FLOW = {
             action: "The service grants or denies access.",
             fields: ["the page, or a refusal screen"],
             record: "Service: valid / invalid, tied to the account",
-            evidence: "s13",
+            evidence: "s10",
             uncertain: "A bank that will not issue a proof leaves the person with no route at all."
           }
         ]
@@ -454,7 +451,7 @@ window.AGE_FLOW = {
 
   /* ------------------------------------------------- per-step real anchors */
   stepReal: {
-    "face:default:1": "MDN: an ordinary page request already carries the IP address, the user agent and the requested URL.",
+    "face:default:1": "An ordinary page request already carries the address, the device and the requested URL, before any age-specific step.",
     "face:default:2": "Instagram: after a video selfie, “we share an image from the selfie with Yoti”; Yoti: “Users capture a selfie using their device camera”, in a fast sequence.",
     "face:default:3": "Yoti: the business can receive the estimated age, or a signal that the user meets a threshold — under/over 13, 13–17, 18+, 21+; Instagram and Yoti then delete the image.",
     "face:default:4": "Yoti: images are “immediately, permanently deleted” — a statement reviewed under SOC 2 / PAS 1296, not something visible from outside.",
@@ -464,7 +461,7 @@ window.AGE_FLOW = {
     "face:reworked:3": "Yoti: the age is shared by scanning a QR code from the digital ID app, and can be saved as a Yoti Key (passkey) on the device.",
     "face:reworked:4": "Yoti: tokens “give users continued access to your site without having to prove their age again” — the site still decides who gets in.",
 
-    "id:default:1": "MDN: the request is logged before any document is asked for; nothing age-specific has happened yet.",
+    "id:default:1": "The request is logged before any document is asked for; nothing age-specific has happened yet.",
     "id:default:2": "Yoti ID document check: “Users scan their ID document and capture a selfie”; documents from over 200 countries are accepted.",
     "id:default:3": "Yoti: “Yoti matches the selfie to the document and verifies authenticity”; the check “takes just one second on average”.",
     "id:default:4": "Yoti: “The business receives an over/under age result or year of age” — a year of age is the birth date in disguise.",
@@ -480,8 +477,8 @@ window.AGE_FLOW = {
     "card:default:4": "Steam: the account is “age verified for as long as a valid credit card is stored”; debit cards do not qualify.",
 
     "card:reworked:1": "Ofcom lists open banking as a method; no public walkthrough of a UK open-banking age check was found, so this hop is inferred.",
-    "card:reworked:2": "EU age verification: a wallet returns a boolean claim (age_over_18) rather than a date of birth — the closest documented equivalent.",
-    "card:reworked:3": "EU age verification: the service verifies the issuer's signature; the wallet shows only the claim requested.",
+    "card:reworked:2": "A reusable proof returns a boolean claim (over-18) rather than a date of birth; only the claim requested is shown.",
+    "card:reworked:3": "The issuer signs the claim; the wallet verifies that signature and shows only the claim requested.",
     "card:reworked:4": "No public implementation shows an appeal route inside a bank-issued proof; Steam's own answer is to contact the bank."
   },
 
@@ -492,16 +489,8 @@ window.AGE_FLOW = {
       method: "All three",
       claim: "Facial age estimation, photo-ID matching and credit card checks are all methods Ofcom treats as capable of being highly effective at 18.",
       source: "Ofcom (2026) Age assurance duties under the Online Safety Act — the seven-method list.",
-      url: "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/age-assurance?language=en",
+      url: "https://www.ofcom.org.uk/online-safety/protecting-children/age-assurance",
       status: "Regulator's published list. It also excludes debit-card checks and self-declaration."
-    },
-    {
-      id: "s8",
-      method: "All three",
-      claim: "Before any age-specific step, the request already carries the address, the device and the URL.",
-      source: "MDN Web Docs — HTTP headers.",
-      url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers",
-      status: "Technical reference."
     },
     {
       id: "s3",
@@ -512,44 +501,36 @@ window.AGE_FLOW = {
       status: "Provider documentation: accurate for the flow, not independent evidence of deletion."
     },
     {
+      id: "s5",
+      method: "Photo ID",
+      claim: "An uploaded ID is deleted within a stated retention window; the confirmed birth date stays on the account.",
+      source: "Meta (2022) Introducing new ways to verify age on Instagram.",
+      url: "https://about.fb.com/news/2022/06/new-ways-to-verify-age-on-instagram/",
+      status: "Provider statement: the retention window is declared, not independently observable."
+    },
+    {
+      id: "s6",
+      method: "Face",
+      claim: "WeChat keeps the verification result, a hash of the face data and a de-identified name and ID number for a stated period, then deletes or anonymises them.",
+      source: "Tencent (2026) WeChat face verification: personal information processing rules.",
+      url: "https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/VIJgbp9ZJUrNtrSg9",
+      status: "Provider statement: the retention period is declared, not independently observable."
+    },
+    {
       id: "s9",
       method: "Card",
       claim: "A credit-card check runs card entry → £1 test authorisation → the bank's challenge → “verified while a valid credit card is stored”, with no birth date exchanged.",
-      source: "Steam Support — Age Assurance under the UK Online Safety Act.",
+      source: "Steam (2026) Age verification on Steam (UK).",
       url: "https://help.steampowered.com/en/faqs/view/292B-3DA3-CFC8-97F6",
       status: "A live UK implementation, documented step by step by the platform itself."
     },
     {
-      id: "s14",
-      method: "Card",
-      claim: "A card check binds the instrument, not the person; regulators treat “does the card belong to the user?” as the circumvention problem.",
-      source: "Bird & Bird (2026) commentary on Ofcom's HEAA assessment.",
-      url: "https://www.twobirds.com/en/insights/2026/uk/the-uks-ofcom-publishes-rapid-assessment-of-highly-effective-age-assurance-at-16-and-report-on-the-r",
-      status: "Legal commentary; the instrument/person distinction is stated, not resolved."
-    },
-    {
-      id: "s11",
-      method: "Credential",
-      claim: "An EU age proof is a boolean claim (age_over_18), disclosed without a birth date or a name.",
-      source: "European Commission (2026) The Age Verification Manual — EU Digital Identity Wallet.",
-      url: "https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/930450954/The+Age+Verification+Manual",
-      status: "Commission specification of the use case."
-    },
-    {
-      id: "s12",
-      method: "Credential",
-      claim: "Proofs are issued in batches for one-time use specifically to limit linkability; zero-knowledge proofs are still being added.",
-      source: "European Commission — The EU approach to age verification.",
-      url: "https://digital-strategy.ec.europa.eu/en/policies/eu-age-verification",
-      status: "Policy page describing the design decision, not an outcome measurement."
-    },
-    {
-      id: "s13",
+      id: "s10",
       method: "All three",
-      claim: "A false “minor” block is an automated decision; redress exists only outside the gate — DSA Articles 17 and 20, GDPR Article 22.",
-      source: "AccountRights (2026) Age verification: false “minor” bans and remedies.",
-      url: "https://accountrights.com/blog/age-verification-false-minor-bans",
-      status: "Practitioner account of the routes a refused adult must use; no case data."
+      claim: "Even with these three methods, adults can still be wrongly rejected; no single method satisfies every accuracy, availability and privacy criterion.",
+      source: "Rescorla, E., Arnao, Z. and Cooper, A. (2026) Age Assurance Online: A Technical Assessment of Current Systems and their Limitations.",
+      url: "https://kgi.georgetown.edu/research-and-commentary/age-assurance-online/",
+      status: "Independent technical assessment; no real-service error rate is measured here."
     }
   ],
 
@@ -593,14 +574,9 @@ window.AGE_FLOW = {
       group: "Services I used",
       items: [
         {
-          title: "Instagram Help Center, 'How does video selfie age verification work on Instagram?'",
-          url: "https://help.instagram.com/292521846402382",
-          used_for: "The video selfie route: one image shared with Yoti, deleted after the estimate."
-        },
-        {
           title: "Meta (2022) 'Introducing new ways to verify age on Instagram'",
           url: "https://about.fb.com/news/2022/06/new-ways-to-verify-age-on-instagram/",
-          used_for: "The ID route, and the 30-day deletion window for an uploaded document."
+          used_for: "The ID route, and the retention window for an uploaded document."
         },
         {
           title: "Yoti (2026) Age Assurance Tools, support documentation",
@@ -609,11 +585,11 @@ window.AGE_FLOW = {
         },
         {
           title: "Tencent (2026) WeChat face verification: personal information processing rules",
-          url: "https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/VUgpb9zJlUNrtSg9",
-          used_for: "The comparison with the identity record; the 90-day retention of the result and hash; the face image not being kept."
+          url: "https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/VIJgbp9ZJUrNtrSg9",
+          used_for: "The comparison with the identity record; the retained result and hash; the face image not being kept."
         },
         {
-          title: "Steam Support, 'Age assurance under the UK Online Safety Act'",
+          title: "Steam (2026) Age verification on Steam (UK)",
           url: "https://help.steampowered.com/en/faqs/view/292B-3DA3-CFC8-97F6",
           used_for: "The card chain: card entry, £1 test authorisation, the bank's challenge, verified while a card is stored."
         }
@@ -624,48 +600,13 @@ window.AGE_FLOW = {
       items: [
         {
           title: "Ofcom (2026) Age assurance duties under the Online Safety Act",
-          url: "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/age-assurance?language=en",
-          used_for: "The seven methods treated as capable of being highly effective at 18; debit cards and self-declaration excluded."
+          url: "https://www.ofcom.org.uk/online-safety/protecting-children/age-assurance",
+          used_for: "The methods treated as capable of being highly effective at 18; debit cards and self-declaration excluded."
         },
         {
-          title: "Knight-Georgetown Institute (2026) Age Assurance Online: A Technical Assessment of Current Systems and their Limitations",
+          title: "Rescorla, E., Arnao, Z. and Cooper, A. (2026) Age Assurance Online: A Technical Assessment of Current Systems and their Limitations",
           url: "https://kgi.georgetown.edu/research-and-commentary/age-assurance-online/",
-          used_for: "The signal comparison, and the finding that no single method satisfies all four criteria."
-        },
-        {
-          title: "Information Commissioner's Office (2021) Age appropriate design: a code of practice for online services",
-          url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/",
-          used_for: "Design decisions taken in the child's interest."
-        },
-        {
-          title: "Information Commissioner's Office, 'What is valid consent?'",
-          url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/consent/what-is-valid-consent/",
-          used_for: "Separating consent to a check from consent to what it captures."
-        },
-        {
-          title: "European Commission, The Age Verification Manual (EU Digital Identity Wallet)",
-          url: "https://ec.europa.eu/digital-building-blocks/sites/spaces/EUDIGITALIDENTITYWALLET/pages/930450954/The+Age+Verification+Manual",
-          used_for: "The boolean age claim, and selective disclosure in the 'with a proof' arrangement."
-        },
-        {
-          title: "European Commission, 'The EU approach to age verification'",
-          url: "https://digital-strategy.ec.europa.eu/en/policies/eu-age-verification",
-          used_for: "Batch issuance and one-time proofs as an anti-linkability design."
-        },
-        {
-          title: "MDN Web Docs, HTTP headers",
-          url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers",
-          used_for: "What any request carries before an age check begins."
-        },
-        {
-          title: "AccountRights (2026) 'Age verification: false minor bans and remedies'",
-          url: "https://accountrights.com/blog/age-verification-false-minor-bans",
-          used_for: "Where redress actually sits: DSA Articles 17 and 20, GDPR Article 22."
-        },
-        {
-          title: "Bird & Bird (2026) 'Ofcom's rapid assessment of highly effective age assurance at 16'",
-          url: "https://www.twobirds.com/en/insights/2026/uk/the-uks-ofcom-publishes-rapid-assessment-of-highly-effective-age-assurance-at-16-and-report-on-the-r",
-          used_for: "The instrument/person distinction in card checks, and the circumvention question."
+          used_for: "The signal comparison, and the finding that no single method satisfies every criterion."
         }
       ]
     }

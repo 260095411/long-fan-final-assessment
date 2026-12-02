@@ -1,0 +1,89 @@
+:root {
+  --ink: #16150f;
+  --paper: #f7f5ef;
+  --line: #d8d3c6;
+  --accent: #9b3b25;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 40px 24px 64px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+header, main, footer { max-width: 880px; margin: 0 auto; }
+
+.unit {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6d685d;
+  margin: 0 0 12px;
+}
+
+h1 { font-size: 36px; margin: 0 0 10px; }
+
+.lede { font-size: 17px; line-height: 1.65; color: #3a362c; margin: 0 0 32px; max-width: 700px; }
+
+.frame { position: relative; border: 1px solid var(--line); background: #fff; }
+
+#drawing { display: block; width: 100%; height: auto; }
+
+.hotspot {
+  position: absolute;
+  pointer-events: none;
+}
+
+.hint { font-size: 14px; color: #6d685d; margin: 10px 0 36px; }
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.counts p {
+  flex: 1 1 110px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  text-align: center;
+}
+
+.counts span { display: block; font-size: 28px; }
+.counts small { display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #6d685d; margin-top: 4px; }
+.counts .total { background: #16150f; color: #fff; border-color: #16150f; }
+.counts .total small { color: #cfc9bb; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 15px; }
+caption { text-align: left; font-size: 13px; color: #6d685d; padding-bottom: 8px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+th { font-weight: normal; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #6d685d; }
+
+.table-wrap { overflow-x: auto; margin-bottom: 22px; }
+
+.buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+
+button {
+  font: inherit;
+  font-size: 15px;
+  padding: 10px 16px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  cursor: pointer;
+}
+
+button:hover { background: var(--ink); color: #fff; }
+
+.note { font-size: 13px; color: #6d685d; margin: 14px 0 0; }
+
+footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 12px; color: #8a8474; }
+
+code { font-family: "Courier New", monospace; font-size: 13px; }
